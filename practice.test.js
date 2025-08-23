@@ -100,3 +100,11 @@ test("caesarCipher function test wrapping 1", () => {
 test("caesarCipher funcion test wraping 2", () => {
     expect(practice.caesarCipher("hizx", 5)).toBe("mnec");
 });
+
+test("caesarCipher function test uppercase 1", () => {
+    expect(practice.caesarCipher("HeLLo", 3)).toBe("KhOOr");
+});
+
+test("caesarCipher function test punctuation 1", () => {
+    expect(practice.caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});

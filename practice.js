@@ -45,32 +45,42 @@ let calculator = {
     }
 }
 
+function hasCapitalLetters(str) {
+  return /[A-Z]/.test(str);
+}
+
+function isUpperCase(char) {
+    return char === char.toUpperCase();
+}
+
+function isNotPunctuation(str) {
+    const regex = /[^a-zA-Z]/; 
+    return !regex.test(str);
+}
+
 function caesarCipher(string, shift) {
-    let finalString;
+    let finalString = "";
+
     for (let i = 0; i < string.length; i++) {
-        let index = alphabet.indexOf(string[i]);
-        if (finalString === undefined) {
-            if (alphabet[index + shift] === undefined) {
-                // Find out how much it wraps
-                let undefinedIndex = index + shift;
-                let wrappedIndex = undefinedIndex - 25;
-                wrappedIndex--;
-                finalString = alphabet[wrappedIndex];
-            } else {
-                finalString = alphabet[index + shift];
-            }
+        let char = string[i];
+
+        if (/[a-zA-Z]/.test(char)) {
+            let isUpper = char === char.toUpperCase();
+            let base = isUpper ? "A".charCodeAt(0) : "a".charCodeAt(0);
+            let code = char.charCodeAt(0);
+
+            // Shift within alphabet (wrap around with % 26)
+            let shiftedCode = ((code - base + shift) % 26 + 26) % 26 + base;
+            finalString += String.fromCharCode(shiftedCode);
         } else {
-            if (alphabet[index + shift] === undefined) {
-                let undefinedIndex = index + shift;
-                let wrappedIndex = undefinedIndex - 25;
-                wrappedIndex--;
-                finalString = finalString + alphabet[wrappedIndex];
-            } else {
-                finalString = finalString + alphabet[index + shift];
-            }
+            // Keep punctuation and spaces unchanged
+            finalString += char;
         }
     }
+
     return finalString;
 }
+
+
 
 module.exports = { capitalize, reverseString, calculator, caesarCipher };
