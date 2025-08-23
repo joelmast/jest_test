@@ -81,6 +81,26 @@ function caesarCipher(string, shift) {
     return finalString;
 }
 
+function findAverage(arr) {
+    let totalSum = 0;
+    for (let i = 0; i < arr.length; i++) {
+        totalSum += arr[i];
+    }
+    return totalSum / arr.length;
+}
+
+function analyzeArray(arr) {
+    let average = findAverage(arr);
+    let minimumValue = Math.min(...arr);
+    let maximumValue = Math.max(...arr);
+    let length = arr.length;
+    return {
+        average: average,
+        min: minimumValue,
+        max: maximumValue,
+        length: length
+    }
+}
 
 
-module.exports = { capitalize, reverseString, calculator, caesarCipher };
+module.exports = { capitalize, reverseString, calculator, caesarCipher, analyzeArray };
